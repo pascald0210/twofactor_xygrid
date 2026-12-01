@@ -4,8 +4,8 @@
   <id>twofactor_xygrid</id>
   <name>Code personnel sur grille</name>
   <summary>Vérification facultative sur une grille numérique aléatoire.</summary>
-  <description>Grille de deux lignes et cinq colonnes, avec validation de six coordonnées.</description>
-  <version>1.2.2</version>
+  <description>Grille de 10 nombres de 0 à 9 arrangés aléatoirement dans un tableau aléatoire lui aussi 5x2, 2x5, 4*2+2,etc. avec validation de six chiffres.</description>
+  <version>1.2.4</version>
   <licence>agpl</licence>
   <author>Contributeurs de Code personnel sur grille</author>
   <namespace>TwoFactorXYGrid</namespace>
