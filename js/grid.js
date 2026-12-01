@@ -4,6 +4,16 @@
   const find = (r,s) => r.querySelector(s);
   const token = () => document.head.dataset.requesttoken || window.OC?.requestToken || '';
 
+  const shapes = ['5-5', '2-2-2-2-2', '3-3-3-1', '4-4-2', '2-4-4'];
+
+  function chooseShape(pad) {
+    const keys = find(pad, '.xyg-keys');
+    if (keys) {
+      // Tirage visuel uniquement ; ne sert ni au ticket ni au code secret.
+      keys.dataset.xygShape = shapes[Math.floor(Math.random() * shapes.length)];
+    }
+  }
+
   function render(pad, seq) {
     picks.set(pad,seq);
     find(pad,'output').textContent=`${seq.length} / 6`;
@@ -32,6 +42,10 @@
   },true);
 
   function init() {
+    document.querySelectorAll('.xyg-pad[data-ticket]').forEach(pad => {
+      const keys = find(pad, '.xyg-keys');
+      if (pad.dataset.ticket && keys && !keys.dataset.xygShape) chooseShape(pad);
+    });
     const root=document.getElementById('xyg-personal');
     if (!root || root.dataset.ready) return;
     root.dataset.ready='1';
@@ -77,6 +91,7 @@
           b.type='button'; b.dataset.index=String(i); b.textContent=d;
           find(pad,'.xyg-keys').append(b);
         }
+        chooseShape(pad);
         panel.hidden=false;
         msg.textContent='Activation en attente de votre confirmation.';
         timer=setTimeout(()=>{clear();box.checked=active;msg.textContent='Délai écoulé. Recommencez.';},300000);

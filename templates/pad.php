@@ -1,6 +1,6 @@
 <?php $b=$_['board']??[]; ?>
 <div class="xyg-pad" data-ticket="<?php p($b['id']??''); ?>">
-    <div class="xyg-keys" role="group" aria-label="Clavier de deux lignes et cinq colonnes">
+    <div class="xyg-keys" role="group" aria-label="Grille de sélection des chiffres">
         <?php foreach (($b['digits']??[]) as $i=>$d): ?>
         <button type="button" data-index="<?php p($i); ?>"><?php p($d); ?></button>
         <?php endforeach; ?>

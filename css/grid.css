@@ -4,3 +4,26 @@
 .xyg-keys button { min-width:0; width:100%; min-height:44px; margin:0; font-variant-numeric:tabular-nums; }
 .xyg-secret { letter-spacing:.18em; font-variant-numeric:tabular-nums; }
 #xyg-personal [hidden] { display:none !important; }
+
+/* Par défaut : deux lignes de cinq. Les index logiques restent inchangés. */
+.xyg-keys[data-xyg-shape="2-2-2-2-2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.xyg-keys[data-xyg-shape="3-3-3-1"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.xyg-keys[data-xyg-shape="3-3-3-1"] > button:last-child {
+  grid-column: 2;
+}
+.xyg-keys[data-xyg-shape="4-4-2"],
+.xyg-keys[data-xyg-shape="2-4-4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+/* Centrer la paire finale ou initiale sans changer l'ordre du DOM. */
+.xyg-keys[data-xyg-shape="4-4-2"] > button:nth-child(9),
+.xyg-keys[data-xyg-shape="2-4-4"] > button:first-child {
+  grid-column: 2;
+}
+.xyg-keys[data-xyg-shape="2-4-4"] > button:nth-child(3) {
+  grid-column: 1;
+}
